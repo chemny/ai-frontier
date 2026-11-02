@@ -1,0 +1,26 @@
+{
+  "audience": "AI行业及相关领域从业者",
+  "style": "objective-explained-A",
+  "platform": null,
+  "target_minutes": null,
+  "output_directory": null,
+  "downloader_directory": null,
+  "voice": {
+    "adapter": null,
+    "private_profile_path": null,
+    "status": "not_integrated"
+  },
+  "avatar": {
+    "adapter": null,
+    "private_asset_path": null,
+    "status": "not_integrated"
+  },
+  "render": {
+    "adapter": null,
+    "status": "not_integrated"
+  },
+  "review": {
+    "narration_approved": false,
+    "publish_authorized": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "settings": {
+    "audience": "AI行业及相关领域从业者",
+    "style": "准确转述为主，解释自然融入，个人判断适量",
+    "platform": null,
+    "target_minutes": null
+  },
+  "sources": [],
+  "evidence": [],
+  "paragraphs": [],
+  "audio": {
+    "status": "not_generated",
+    "path": null,
+    "duration_seconds": null
+  },
+  "shots": [],
+  "captions": {
+    "status": "planned",
+    "cues": [],
+    "keyword_cards": [],
+    "srt_path": null
+  },
+  "exports": {
+    "narration_file": "口播稿.txt"
+  },
+  "production_gaps": [],
+  "editorial_notes": []
+}

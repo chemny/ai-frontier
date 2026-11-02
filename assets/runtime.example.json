@@ -1,0 +1,17 @@
+{
+  "python": "python3",
+  "generator": "/configure/tts/generate.py",
+  "referenceAudio": "/configure/assets/voice-reference.wav",
+  "mode": "clone",
+  "steps": 10,
+  "seed": 42,
+  "ttsModelFiles": [
+    "/configure/models/tts-model"
+  ],
+  "referenceImage": "/configure/assets/presenter.png",
+  "avatarGraph": "/configure/project/avatar-graph.json",
+  "comfyUrl": "http://127.0.0.1:8188",
+  "playwrightModule": "playwright",
+  "browserExecutable": "/configure/browser/executable",
+  "asrModel": "/configure/models/multilingual-model.bin"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 最前沿"
+  short_description: "将 AI 访谈与发布会转为客观易懂的中文口播稿、观点证据表、视频制作脚本及可编辑工作台"
+  default_prompt: "使用 $ai-frontier 解读 AI 访谈、发布会或产品演示，准确转述核心思考，交付口播稿、观点证据表、镜头脚本和字幕；需要制作时使用项目配置的本地服务与可编辑 HTML 工作台，分别完成技术自测和用户验收。"

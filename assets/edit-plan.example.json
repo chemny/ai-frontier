@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "title": "本期访谈解读",
+  "brand": "AI 最前沿",
+  "width": 1344,
+  "height": 768,
+  "fps": 24,
+  "assets": {"source": {"path": "inputs/interview.mp4", "review": "needs_source_review"}},
+  "clips": [
+    {"id": "source-shot", "kind": "source", "name": "原片配画", "asset": "source", "inFrame": 0, "duration": 192, "fit": "contain"},
+    {"id": "explanation", "kind": "graphic", "name": "解释图", "asset": null, "inFrame": 0, "duration": 96}
+  ],
+  "narration": {"path": "inputs/narration.wav", "voice": "本期已确认音色", "volume": 1},
+  "captions": [
+    {"id": "c1", "text": "这里介绍原采访的核心观点", "start": 0, "end": 96},
+    {"id": "c2", "text": "把解释与受访者观点区分清楚", "start": 192, "end": 288}
+  ],
+  "graphics": [
+    {"id": "title", "clip": "explanation", "text": "观点与解释", "x": 78, "y": 150, "size": 43, "color": "#244039", "at": 0, "until": null, "role": "text", "w": 1100, "h": 80}
+  ],
+  "labelStyle": {"source": "本期原始资料 · 中文解读", "avatar": "AI 数字人演绎", "x": 35, "y": 32, "size": 20},
+  "review": {"stage": "example_requires_real_media_and_audio_alignment"}
+}
