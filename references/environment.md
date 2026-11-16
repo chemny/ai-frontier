@@ -43,6 +43,12 @@ python3 scripts/doctor.py --config /project/runtime-private.json --stage all --o
 
 未完成换机实测时只能报告“检查器/迁移文档已验证”，不能声称另一台机器端到端通过。
 
+## 工程存储与已有项目检查
+
+本机项目根目录位于 ~/.config/ai-frontier/storage.json 的 projectRoot，换机重新配置。`scripts/workbench.py inspect /project/workbench` 只读列出缺失媒体和工程外依赖，不修改历史报告或工程。导出状态和最新成片索引随工程保存；新机器不自动重提未完成任务。
+
+整期任务、配音文字完整性与分阶段验收命令见 [episode-management.md](episode-management.md)。新增管理/比较/汇总脚本使用 Python 标准库；需要新转录时才调用已有 ffmpeg、whisper-cli 与本地模型，不自动安装依赖。
+
 ## Windows 与 macOS 入口
 
 在 Skill 根目录执行命令。macOS 通常使用 `python3`，Windows 使用可用的 `python` 或 `py -3`；将文档示例中的 Python 入口替换为已检测到的入口。Windows 在当前 PowerShell 会话设置 `$env:PYTHONUTF8="1"` 后再运行脚本，确保中文 JSON/稿件按 UTF-8 读取；不修改系统编码。JSON 路径可使用 `C:/projects/example/...`，Python 虚拟环境解释器为 `.../Scripts/python.exe`，macOS 为 `.../bin/python`。媒体 URL 使用正斜杠，由创建/上传适配器生成。

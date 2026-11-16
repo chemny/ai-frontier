@@ -11,7 +11,7 @@ class ProductionChecks(unittest.TestCase):
         p={'schemaVersion':2,'title':'新视频测试','width':640,'height':360,'fps':30,'assets':{'s':{'path':str(src)}},'clips':[{'id':'s','name':'素材','kind':'source','asset':'s','duration':45,'inFrame':0},{'id':'g','name':'解释','kind':'graphic','asset':None,'duration':15,'inFrame':0}],'narration':{'path':str(audio),'voice':'test','volume':1},'captions':[{'id':'c','text':'这是新的内容','start':0,'end':30}],'graphics':[]}
         cls.plan=cls.root/'plan.json';cls.plan.write_text(json.dumps(p));cls.out=cls.root/'edit'
         import argparse
-        wb.create(argparse.Namespace(plan=cls.plan,out=cls.out,runtime=None));cls.base=json.loads((cls.out/'project.json').read_text())
+        wb.create(argparse.Namespace(plan=cls.plan,out=cls.out,runtime=None,allow_location=True));cls.base=json.loads((cls.out/'project.json').read_text())
     @classmethod
     def tearDownClass(cls):cls.temp.cleanup()
     def setUp(self):self.p=copy.deepcopy(self.base)

@@ -52,3 +52,5 @@ ComfyUI配置：comfyUrl、可选tokenEnvironment（环境变量名）。graph�
 修复优先限定到问题段，复用已接受且与当前内容一致的素材；新文件与旧版并存。生成服务超时先查任务状态，不重复提交，不取消其他任务。实际生成速度和失败率只能用于带条件的项目估时，不能承诺固定制作时间。
 
 跨电脑配置见 [environment.md](environment.md)；人物输入链路、单镜头与接缝验收见 [avatar-contract.md](avatar-contract.md)。这些规则和适配器均在本 Skill 内闭合，不要求读取或调用其他数字人口播技能。
+
+整期任务、配音文字完整性与分阶段验收命令见 [episode-management.md](episode-management.md)。新增管理/比较/汇总脚本使用 Python 标准库；需要新转录时才调用已有 ffmpeg、whisper-cli 与本地模型，不自动安装依赖。

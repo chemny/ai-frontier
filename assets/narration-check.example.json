@@ -1,0 +1,21 @@
+{
+  "paragraph_ids": [
+    "P001"
+  ],
+  "paragraphs": [
+    {
+      "id": "P001",
+      "text": "这里填写已批准的完整段落",
+      "audio": "../audio/P001.wav",
+      "asr": "../asr/P001.json",
+      "offset": 0,
+      "duration": 10,
+      "asr_binding": {},
+      "protected_terms": [
+        "模型名称",
+        "100万元"
+      ],
+      "normalization": []
+    }
+  ]
+}

@@ -65,3 +65,5 @@ ffmpeg -i narration-original.wav -af "adeclick=t=3" -c:a pcm_s16le narration-dec
 ```
 
 对照检查处理前后采样率、声道、样本数、时延、峰值与内容，并试听齿音、辅音和人名是否受损。参数、处理范围、输入输出哈希和听审结论写入项目记录。只有该版本听审通过后才替换旁白，工作台与导出必须使用同一版本，再做全片回听。持续底噪或金属失真另行诊断，不能以去瞬态代替修复。
+
+整期任务、配音文字完整性与分阶段验收命令见 [episode-management.md](episode-management.md)。新增管理/比较/汇总脚本使用 Python 标准库；需要新转录时才调用已有 ffmpeg、whisper-cli 与本地模型，不自动安装依赖。

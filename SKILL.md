@@ -2,7 +2,7 @@
 name: ai-frontier
 description: 将 AI 发布会、CEO 访谈或产品演示转为中立易懂的中文解读，交付口播稿、观点证据表、镜头脚本和字幕；在已有本地配音与数字人服务下制作视频，提供可分层编辑保存的 HTML 工作台及验收检查。下载与转录复用 cmm-content-downloader。
 metadata:
-  version: 1.3.0
+  version: 1.4.0
 ---
 
 # AI 最前沿
@@ -30,6 +30,10 @@ metadata:
 6. 按 [验收](references/acceptance.md) 分别完成事实审读和口播审读，再核对结构与交付一致性；检查重复解释、具体指代、首尾衔接与已确认内容保留情况。报告通过项、缺口、估算与未接通能力，更新相关映射，不擅自覆盖其他成果。
 
 默认在口播可审阅后再进入用户尚未授权或约定需确认的制作环节。用户已授权连续处理且不存在待决策问题时，不重新索要同一授权。发布独立处理。
+
+## 工程与成片保存
+
+创建新工程前读取 `~/.config/ai-frontier/storage.json` 的 `projectRoot`，或采用用户本次指定根目录；目录不可用时先报告，不静默回退到 Downloads。每期独立目录，工作台放在 `workbench/`，可直接使用的成片统一放在同级 `成片/`。成功导出后自动生成具名最新视频与历史版本，见 [工作台契约](references/workbench.md)。
 
 ## 交付约定
 
@@ -60,3 +64,7 @@ python3 {SKILL_DIR}/scripts/validate_project.py /absolute/path/project.json
 人物原片先检查再导入，异常候选保留证据并排除；连续失败按 [制作流程](references/production-handoff.md) 调整方案，避免盲重试。技术检查、实际听看和用户接受分别记录；延期精修仅对当前项目生效。
 
 具体事实、参数和实验结果保存在项目记录，迁移边界见 [案例记录规范](references/reference-case.md)。不将个例、临时状态或未证实归因写入memory。
+
+## 整期任务与统一验收
+
+进入多段制作、恢复任务或集中验收时，读取 [整期管理](references/episode-management.md)。使用独立任务清单跟踪输入、参数、上游与输出版本；只复用当前检查有效的结果。配音全文检查复用有同源证据的本地ASR，缺绑定与实际听审保留待审。统一验收按阶段聚合版本绑定证据，不替代既有导出门或用户接受，也不自动触发生成。

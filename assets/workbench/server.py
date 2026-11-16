@@ -2,6 +2,10 @@
 from pathlib import Path
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 import hashlib
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import export_jobs
+from media_info import video_frames
 import json, mimetypes, re, threading, subprocess, uuid, time, os, argparse
 
 ROOT=Path(__file__).resolve().parent
@@ -65,8 +69,14 @@ class Handler(BaseHTTPRequestHandler):
         path=unquote(urlsplit(self.path).path)
         if path=='/api/project': return self.response(200,read_project())
         if path=='/api/export-baseline': return self.response(200,latest_export())
+        if path=='/api/jobs':return self.response(200,export_jobs.list_jobs(ROOT))
+        if path=='/api/delivery':return self.response(200,export_jobs.delivery_info(ROOT))
+        if path=='/api/delivery/video':
+            info=export_jobs.delivery_info(ROOT)
+            if not info['available']:return self.response(404,{'error':'尚无成片'})
+            self.send_response(302);self.send_header('Location','/exports/'+info['export_id']+'/opening-preview.mp4');self.end_headers();return
         if path.startswith('/api/jobs/'):
-            job=JOBS.get(path.rsplit('/',1)[-1]);return self.response(200,job) if job else self.response(404,{'error':'导出任务不存在'})
+            job=export_jobs.read_job(ROOT,path.rsplit('/',1)[-1]);return self.response(200,job) if job else self.response(404,{'error':'导出任务不存在'})
         try: f=valid_path(path.lstrip('/') or 'index.html')
         except ValueError: return self.response(404,{'error':'文件不存在'})
         size=f.stat().st_size;start=0;end=size-1;partial=False
@@ -109,7 +119,7 @@ class Handler(BaseHTTPRequestHandler):
                 info=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(dest)],text=True))
                 if not any(s['codec_type']==kind for s in info['streams']):raise ValueError('素材类型与文件内容不符')
                 seconds=float(info['format']['duration'])
-                return self.response(200,{'id':name.rsplit('.',1)[0],'path':dest.relative_to(ROOT).as_posix(),'frames':int(seconds*read_project()['fps']),'duration':seconds,'audio':'muted' if kind=='video' else 'narration'})
+                return self.response(200,{'id':name.rsplit('.',1)[0],'path':dest.relative_to(ROOT).as_posix(),'frames':video_frames(dest,read_project()['fps']),'duration':seconds,'audio':'muted' if kind=='video' else 'narration'})
             if count>4*1024*1024:raise ValueError('工程文件过大')
             data=json.loads(self.rfile.read(count))
             if path=='/api/save':
@@ -121,19 +131,20 @@ class Handler(BaseHTTPRequestHandler):
                     data['revision']+=1;atomic(ROOT/'project.json',data)
                 return self.response(200,{'revision':data['revision']})
             if path=='/api/export':
-                p=validate(read_project())
-                if abs(total(p)/p['fps']-p['narration']['duration'])>.1:raise ValueError('镜头总时长与旁白不一致 请先调整时间线')
-                job_id=uuid.uuid4().hex[:12];job_dir=ROOT/'exports'/job_id;job_dir.mkdir();atomic(job_dir/'project.json',p)
-                JOBS[job_id]={'id':job_id,'status':'rendering','progress':0}
-                def work():
-                    try:
-                        command=['node',str(ROOT/'render.mjs'),'--url',f'http://127.0.0.1:{self.server.server_port}','--job',str(job_dir)]
-                        with (job_dir/'render.log').open('w') as log: result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
-                        JOBS[job_id].update(status='complete' if result.returncode==0 else 'failed',file=f'exports/{job_id}/opening-preview.mp4' if result.returncode==0 else None)
-                    except Exception as e:JOBS[job_id].update(status='failed',error=str(e))
-                threading.Thread(target=work,daemon=True).start();return self.response(202,JOBS[job_id])
+                with LOCK:
+                    return self.start_export()
             return self.response(404,{'error':'操作不存在'})
         except (ValueError,KeyError,TypeError,subprocess.CalledProcessError) as e:return self.response(400,{'error':str(e)})
+    def start_export(self):
+                p=validate(read_project())
+                if abs(total(p)/p['fps']-p['narration']['duration'])>.1:raise ValueError('镜头总时长与旁白不一致 请先调整时间线')
+                active=next((j for j in export_jobs.list_jobs(ROOT) if j['status'] in export_jobs.ACTIVE),None)
+                if active:return self.response(409,{'error':'已有导出任务，请等待完成','job':active})
+                job_id=uuid.uuid4().hex[:12];job_dir=ROOT/'exports'/job_id;job_dir.mkdir();atomic(job_dir/'project.json',p)
+                export_jobs.save(job_dir,{'id':job_id,'status':'rendering','progress':0,'created':time.time()})
+                command=[os.sys.executable,str(ROOT/'export_jobs.py'),'--root',str(ROOT),'--job',job_id,'--url',f'http://127.0.0.1:{self.server.server_port}']
+                subprocess.Popen(command,start_new_session=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                return self.response(202,export_jobs.read_job(ROOT,job_id))
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=8766);a=parser.parse_args()
     validate(read_project());server=ThreadingHTTPServer(('127.0.0.1',a.port),Handler)

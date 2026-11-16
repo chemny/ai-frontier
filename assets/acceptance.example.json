@@ -1,0 +1,36 @@
+{
+  "project_id": "example-episode",
+  "subjects": {
+    "script": "../script.txt",
+    "audio": "../audio/approved.wav",
+    "evidence": "../evidence.json"
+  },
+  "requirements": {
+    "content.structure": [
+      "script",
+      "evidence"
+    ],
+    "content.facts": [
+      "script",
+      "evidence"
+    ],
+    "content.narration_style": [
+      "script"
+    ],
+    "voice.completeness": [
+      "script",
+      "audio"
+    ],
+    "voice.signal": [
+      "audio"
+    ],
+    "voice.listening": [
+      "audio"
+    ],
+    "voice.voice_acceptance": [
+      "audio"
+    ]
+  },
+  "evidence": {},
+  "deferred": []
+}
