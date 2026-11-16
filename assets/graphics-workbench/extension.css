@@ -1,0 +1,40 @@
+.modern *{box-sizing:border-box}
+.modern .scene{position:absolute;inset:0;background:#f1eee5}
+.modern .top{height:7px;background:#963f43}
+.modern .brand{position:absolute;left:78px;top:45px;font-size:23px}
+.modern .source{position:absolute;right:90px;top:53px;font-size:18px}
+.modern .rule{position:absolute;left:78px;right:78px;top:99px;height:1px;background:#d3d5cc}
+.modern main{width:100%;height:100%;padding:127px 90px 140px;display:flex;flex-direction:column;gap:30px}
+.modern h1{font-size:44px;line-height:1.2;margin:0;font-weight:650}
+.modern h2{font-size:32px;line-height:1.35;margin:0 0 12px;font-weight:650}
+.modern p{font-size:23px;line-height:1.5;margin:0}
+.modern .map{height:368px;display:flex;align-items:center;justify-content:center;gap:24px;margin:auto;flex:none}
+.modern .node{min-width:0;flex:1;background:#fcfbf7;border:2px solid #d8d8cf;border-radius:19px;padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:center}
+.modern .number{font-size:23px;color:var(--accent);margin-bottom:18px}
+.modern .hub{width:265px;flex:none;background:#244039;color:#fcfbf7;border-radius:19px;padding:30px;font-size:32px;font-weight:650}
+.modern .parallel .map{gap:0}
+.modern .stem{height:2px;width:70px;flex:none;background:var(--accent)}
+.modern .branches{flex:1;position:relative}
+.modern .branches:before{content:"";position:absolute;left:0;top:54px;bottom:54px;width:2px;background:var(--accent)}
+.modern .branch-row{height:108px;display:flex;align-items:center;margin-bottom:12px}
+.modern .branch-row:last-child{margin-bottom:0}
+.modern .branch-row i{height:2px;width:60px;flex:none;background:var(--accent)}
+.modern .branch-row .node{height:108px;min-height:0;padding:12px 26px}
+.modern .parallel .number{display:none}
+.modern .parallel h2{margin-bottom:4px}
+.modern .arrow,.modern .or{font-size:32px;color:var(--accent)}
+.modern .divider{height:160px;width:2px;background:#d8d8cf}
+.modern .allocation .map,.modern .question .map{flex-direction:column;gap:0}
+.modern .pool{padding:14px 36px;background:#244039;color:#fcfbf7;font-size:32px;border-radius:16px}
+.modern .alloc-line{width:2px;height:32px;background:var(--accent)}
+.modern .choices{display:flex;gap:32px;width:100%;position:relative}
+.modern .allocation .choices:before{content:"";position:absolute;left:calc(25% - 8px);right:calc(25% - 8px);top:0;height:2px;background:var(--accent)}
+.modern .allocation .node{min-height:190px}
+.modern .question-mark{font-size:84px;line-height:1;color:var(--accent);margin-bottom:24px}
+.modern .question .node{min-height:170px}
+.modern .question .number{display:none}
+.modern .caption{position:absolute;left:112px;top:663px;width:1120px;text-align:center;font-size:36px;font-weight:650;line-height:1.2;color:#244039}
+.modern .allocation .choices{padding-top:20px}
+.modern .allocation .choices:before{top:0}
+.modern .allocation .node{position:relative}
+.modern .allocation .node:before{content:"";position:absolute;left:50%;top:-22px;width:2px;height:20px;background:var(--accent)}

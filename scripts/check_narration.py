@@ -1,4 +1,5 @@
 """Compare approved paragraphs with timestamped local ASR; never changes audio."""
+from check_status import exit_code, plan_status, run_cli
 import argparse, difflib, re, subprocess, tempfile, wave
 from pathlib import Path
 from pipeline_state import digest, canonical, read, write, resolve
@@ -102,5 +103,5 @@ def main():
     if a.command=='transcribe': transcribe(a.audio,a.model,a.binary,a.out)
     else:
         result=run(read(a.manifest),a.root or a.manifest.parent);write(a.out,result)
-        print(result['status'])
-if __name__=='__main__': main()
+        print(result['status']);return exit_code(result['status'])
+if __name__=='__main__': raise SystemExit(run_cli(main))

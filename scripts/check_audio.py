@@ -1,4 +1,5 @@
 """Read-only signal diagnostics. Transient candidates require listening; no noise-free pass."""
+from check_status import exit_code, plan_status, run_cli
 from pathlib import Path
 import argparse,json,subprocess,hashlib,math
 import numpy as np
@@ -23,5 +24,5 @@ def inspect(path,reference=None,joins=None,sr=48000):
             step=float(abs(x[i]-x[i-1]));report['joins'].append({'seconds':t,'sample_step':step,'step_dbfs':float(20*math.log10(step+1e-12))})
     return report
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('audio',type=Path);p.add_argument('--reference',type=Path);p.add_argument('--joins',type=Path);p.add_argument('--report',type=Path,required=True);a=p.parse_args();j=json.loads(a.joins.read_text()) if a.joins else None;j=j.get('chunks',j) if isinstance(j,dict) else j;r=inspect(a.audio,a.reference,j);a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:r[k] for k in ['status','duration','hard_clipped_samples','peak_amplitude']},ensure_ascii=False))
-if __name__=='__main__':main()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('audio',type=Path);p.add_argument('--reference',type=Path);p.add_argument('--joins',type=Path);p.add_argument('--report',type=Path,required=True);a=p.parse_args();j=json.loads(a.joins.read_text()) if a.joins else None;j=j.get('chunks',j) if isinstance(j,dict) else j;r=inspect(a.audio,a.reference,j);a.report.parent.mkdir(parents=True,exist_ok=True);a.report.write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:r[k] for k in ['status','duration','hard_clipped_samples','peak_amplitude']},ensure_ascii=False));return exit_code(r['status'])
+if __name__=='__main__':raise SystemExit(run_cli(main))

@@ -1,4 +1,5 @@
 """Aggregate version-bound evidence by production stage. Never publishes or renders."""
+from check_status import exit_code, plan_status, run_cli
 import argparse
 from pathlib import Path
 from pipeline_state import read, write, fingerprints, canonical, resolve, digest
@@ -76,5 +77,5 @@ def markdown(result):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('manifest',type=Path);p.add_argument('--root',type=Path);p.add_argument('--stage',choices=list(STAGES),required=True);p.add_argument('--out',type=Path,required=True)
-    a=p.parse_args();r=aggregate(read(a.manifest),a.root or a.manifest.parent,a.stage);write(a.out,r);a.out.with_suffix('.md').write_text(markdown(r));print(r['status'])
-if __name__=='__main__':main()
+    a=p.parse_args();r=aggregate(read(a.manifest),a.root or a.manifest.parent,a.stage);write(a.out,r);a.out.with_suffix('.md').write_text(markdown(r));print(r['status']);return exit_code(r['status'])
+if __name__=='__main__':raise SystemExit(run_cli(main))

@@ -1,4 +1,5 @@
 """Hash-bound episode task planning. No synthesis, export or remote submissions."""
+from check_status import exit_code, plan_status, run_cli
 import argparse, hashlib, json, os, tempfile
 from pathlib import Path
 
@@ -33,12 +34,15 @@ def resolve(root, path):
     return p if p.is_absolute() else Path(root) / p
 
 
-def fingerprints(root, files):
+def fingerprints(root, files, allow_optional=False):
     result = {}; missing = []
     for key, path in files.items():
         spec = path if isinstance(path, dict) else {'path': path}
         p = resolve(root, spec['path'])
-        if not p.is_file(): missing.append(str(p)); continue
+        if not p.is_file():
+            if allow_optional and spec.get('optional') and not p.exists(): result[key]=canonical({'absent':True})
+            else: missing.append(str(p))
+            continue
         if 'select' in spec:
             data = read(p)
             try:
@@ -71,7 +75,7 @@ def plan(manifest, root):
     def inspect(i):
         if i in cache: return cache[i]
         t = tasks[i]; deps = [inspect(d) for d in t.get('depends_on', [])]
-        inputs, missing = fingerprints(root, t.get('inputs', {}))
+        inputs, missing = fingerprints(root, t.get('inputs', {}), allow_optional=True)
         outputs, absent = fingerprints(root, t.get('outputs', {}))
         checks, missing_checks = fingerprints(root, t.get('checks', {}))
         signature = canonical({'project': manifest['project_id'], 'task': i, 'inputs': inputs,
@@ -101,7 +105,7 @@ def plan(manifest, root):
                     'reasons': reasons, 'missing': missing + absent + missing_checks,
                     'prompt_id': recovery, 'inputs': inputs, 'outputs': outputs, 'checks': checks}
         return cache[i]
-    return {'project_id': manifest['project_id'], 'mode': 'dry_run_no_generation', 'tasks': [inspect(i) for i in tasks]}
+    return {'project_id': manifest['project_id'], 'mode': 'dry_run_no_generation', 'tasks': [inspect(i) for i in tasks], 'status':plan_status([inspect(i) for i in tasks])}
 
 
 def checkpoint(manifest, root, task_id):
@@ -128,5 +132,6 @@ def main():
     result = plan(m, root)
     if a.out: write(a.out, result)
     else: print(json.dumps(result, ensure_ascii=False, indent=2))
+    return exit_code(result['status'])
 
-if __name__ == '__main__': main()
+if __name__ == '__main__': raise SystemExit(run_cli(main))

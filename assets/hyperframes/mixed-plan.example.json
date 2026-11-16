@@ -1,0 +1,40 @@
+{
+  "engine": "hyperframes",
+  "width": 1344,
+  "height": 768,
+  "fps": 24,
+  "font": "assets/SourceHanSansCN-VF.woff2",
+  "gsap": "assets/gsap.min.js",
+  "narration": "audio/approved.wav",
+  "clips": [
+    {
+      "id": "presenter",
+      "kind": "avatar",
+      "path": "media/presenter.mp4",
+      "duration_frames": 120,
+      "in_frame": 0,
+      "label": "AI 数字人演绎"
+    },
+    {
+      "id": "interview",
+      "kind": "source",
+      "path": "media/interview.mp4",
+      "duration_frames": 120,
+      "in_frame": 0,
+      "label": "来源：按本期填写"
+    },
+    {
+      "id": "explanation",
+      "kind": "graphic",
+      "path": "graphics/scene/index.html",
+      "duration_frames": 120
+    }
+  ],
+  "captions": [
+    {
+      "text": "替换为已对齐口播",
+      "start": 0,
+      "end": 48
+    }
+  ]
+}

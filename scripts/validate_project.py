@@ -258,7 +258,7 @@ def main():
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         result = {"errors": [f"Cannot validate project: {exc}"], "warnings": []}
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return int(bool(result["errors"]))
+    return 2 if result["errors"] else 0
 
 
 if __name__ == "__main__":

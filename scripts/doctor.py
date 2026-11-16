@@ -59,10 +59,16 @@ def check(config, stage, online=False):
         add('NumPy',run([config.get('python',sys.executable),'-c','import numpy']),'Use a Python environment with NumPy for check_audio.py')
     if 'workbench' in stages:
         command('node')
-        module=config.get('playwrightModule','playwright')
-        browser=config.get('browserExecutable','')
-        js="const {chromium}=require(process.argv[1]); (async()=>{const b=await chromium.launch({headless:true,...(process.argv[2]?{executablePath:process.argv[2]}:{})});await b.close()})().catch(()=>process.exit(1))"
-        add('Playwright + browser launch',run(['node','-e',js,module,browser]),'Configure playwrightModule and browserExecutable; install only after authorization')
+        if config.get('workbenchEngine','hyperframes')=='hyperframes':
+            cli=config.get('hyperframesCli','hyperframes')
+            add('HyperFrames CLI',run([cli,'--version']),'Configure hyperframesCli to an installed CLI; no automatic install')
+            file('font');file('gsap')
+            rows.append({'name':'HyperFrames browser/runtime','status':'needs_review','action':'Run native hyperframes check on the isolated project; CLI availability alone does not prove browser readiness'})
+        else:
+            module=config.get('playwrightModule','playwright')
+            browser=config.get('browserExecutable','')
+            js="const {chromium}=require(process.argv[1]); (async()=>{const b=await chromium.launch({headless:true,...(process.argv[2]?{executablePath:process.argv[2]}:{})});await b.close()})().catch(()=>process.exit(1))"
+            add('Playwright + browser launch',run(['node','-e',js,module,browser]),'Configure playwrightModule and browserExecutable; install only after authorization')
     if 'avatar' in stages:
         file('referenceImage');file('avatarGraph')
         url=config.get('comfyUrl','').rstrip('/')

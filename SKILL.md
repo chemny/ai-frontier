@@ -2,7 +2,7 @@
 name: ai-frontier
 description: 将 AI 发布会、CEO 访谈或产品演示转为中立易懂的中文解读，交付口播稿、观点证据表、镜头脚本和字幕；在已有本地配音与数字人服务下制作视频，提供可分层编辑保存的 HTML 工作台及验收检查。下载与转录复用 cmm-content-downloader。
 metadata:
-  version: 1.4.1
+  version: 1.6.3
 ---
 
 # AI 最前沿
@@ -31,9 +31,25 @@ metadata:
 
 默认在口播可审阅后再进入用户尚未授权或约定需确认的制作环节。用户已授权连续处理且不存在待决策问题时，不重新索要同一授权。发布独立处理。
 
+## 解释图设计
+
+制作 Graphic 前读 [解读型动态图解规范](references/graphics.md)，先明确理解目标与信息关系，再选择版式、写节点文案、绑定证据和帧时序。使用 [解释图脚本契约](assets/graphics-plan.example.json)；不把所有内容套成三个圆角框。 动效以帮助理解为前提：对照图优先静态，分支和流程按讲述顺序选择性推进，不为了动效而加动效；验收单独检查阅读顺序、完整语句和前后承接，技术通过不等于节奏自然。
+
+六类基础模板和 HyperFrames Studio 原生编辑流程见 [模板、编辑与自测](references/graphics-workbench.md)，通用实现位于 `assets/graphics-workbench/`，用 `scripts/graphics_workbench.py` 仅初始化新隔离目录，再交给原生 HyperFrames Studio 编辑；不得另建自定义工作台。保留已确认片段的原文、原样式与动效，新增模板不得覆盖它们；整理或升级 Skill 不等于授权迁移正式工作台。 制作先确定静态表达与阅读顺序，再决定动效及对齐时点；局部修复明确范围，技术、动态听看、用户验收与正式化分别记录。已验收版本正式化复用现有成片，具体规则见上述编辑与自测文档。
+
+图解生成采用显式可见状态，节点与连接线同步；标签和连接词按内容配置。导出前优先检查完整主合成中的所有动态页，通用工具见 [图解运行验收](references/graphics-runtime-check.md)，不得把截图采集成功当成语义或听看通过。
+
+## 工作台默认引擎
+
+新项目统一用 HyperFrames Studio，服务使用原生后台模式；工程与导出面板均须核对24fps，失败保留日志和源绑定。完整混剪创建、检查、任务导入和成片登记见 [原生工作台流程](references/hyperframes-workbench.md)。`workbench.py create` 默认原生引擎；旧Canvas仅作为历史兼容，显式 `--engine legacy` 才创建旧工程。现有工程自动按格式识别，不默认迁移或覆盖。图解创建器仅负责场景包，不是另一套编辑界面。
+
+## 默认视觉规范
+
+新制作默认使用 [字体与镜头切换规范](references/visual-style.md)：工程内可携带的思源黑体、按角色固定字号与颜色、先描边后填色、镜头直接切换。解释图内部动效与镜头转场分开管理。该规范不授权迁移旧工程或替换正式工作台；现有 Canvas 模板仍属旧渲染实现，使用时须按规范显式准备字体并验收，不能宣称仅更新文档就已完成模板迁移。
+
 ## 工程与成片保存
 
-创建新工程前读取 `~/.config/ai-frontier/storage.json` 的 `projectRoot`，或采用用户本次指定根目录；目录不可用时先报告，不静默回退到 Downloads。每期独立目录，工作台放在 `workbench/`，可直接使用的成片统一放在同级 `成片/`。成功导出后自动生成具名最新视频与历史版本，见 [工作台契约](references/workbench.md)。
+创建新工程前读取 `~/.config/ai-frontier/storage.json` 的 `projectRoot`，或采用用户本次指定根目录；目录不可用时先报告，不静默回退到 Downloads。每期独立目录，工作台放在 `workbench/`，可直接使用的成片统一放在同级 `成片/`。HyperFrames 导出成功后须显式执行 deliver，检查并登记具名历史视频、固定最新视频和导出索引，见 [原生工作台流程](references/hyperframes-workbench.md)。导出成功不等于完成登记或用户验收；旧 Canvas 的兼容行为见 [旧工作台契约](references/workbench.md)。
 
 ## 交付约定
 
@@ -55,9 +71,9 @@ python3 {SKILL_DIR}/scripts/validate_project.py /absolute/path/project.json
 
 ## 能力边界
 
-进入配音、数字人和成片阶段时读 [制作流程](references/production-handoff.md)；创建或修改 HTML 工作台时读 [工作台契约与命令](references/workbench.md)。提供本地 TTS CLI、原生 ComfyUI 单镜头任务适配器、工作台模板和校验/渲染脚本；实际服务、模型、配音参考和浏览器依赖由项目配置提供，不自动安装或更新。
+进入配音、数字人和成片阶段时读 [制作流程](references/production-handoff.md)；创建或修改工作台时先读 [HyperFrames流程](references/hyperframes-workbench.md)，维护旧Canvas才读 [兼容契约](references/workbench.md)。提供本地 TTS CLI、原生 ComfyUI 单镜头任务适配器、工作台模板和校验/渲染脚本；实际服务、模型、配音参考和浏览器依赖由项目配置提供，不自动安装或更新。
 
-输入链接后的证据审读与独立写稿仍由 Agent 执行；不把模板说成能自动理解任何视频的一键服务。工作台已有媒体可独立测试，缺声音或人物服务时明确缺口，不能拿旧口型配新台词。成片是导出副本，工作台的 project.json 是唯一实时编辑来源。修改后检查图卡布局与影响范围，并核对当前预览和最近导出的内容及渲染版本；保存不等于已导出。
+输入链接后的证据审读与独立写稿仍由 Agent 执行；不把模板说成能自动理解任何视频的一键服务。工作台已有媒体可独立测试，缺声音或人物服务时明确缺口，不能拿旧口型配新台词。成片是导出副本，HyperFrames 的实时编辑源是当前 HTML、CSS 与动画文件；只有旧 Canvas 使用工作台 project.json。初始计划和导出快照均不能覆盖 Studio 已保存的编辑。修改后检查图卡布局与影响范围，并核对当前预览和最近导出的内容及渲染版本；保存不等于已导出。
 
 声音按 [音频排查与音色稳定规范](references/audio-quality.md) 锁定声音基线，检查源文件、接缝、导出和播放器；人物生成前完成段内完整听审与相邻段连听。段内变声优先整段重配并试听，接受后再重做嘴型、字幕及后续时序。转录正确、单音轨、无数字削波或波形相关性高，都不能单独证明只有一个感知音色或没有滋滋声。嘴型与表情是否延期按本次授权记录，不把某次接受的粗略效果设为通用合格标准。
 
@@ -68,3 +84,5 @@ python3 {SKILL_DIR}/scripts/validate_project.py /absolute/path/project.json
 ## 整期任务与统一验收
 
 进入多段制作、恢复任务或集中验收时，读取 [整期管理](references/episode-management.md)。使用独立任务清单跟踪输入、参数、上游与输出版本；只复用当前检查有效的结果。配音全文检查复用有同源证据的本地ASR，缺绑定与实际听审保留待审。统一验收按阶段聚合版本绑定证据，不替代既有导出门或用户接受，也不自动触发生成。
+
+整期工作台验收必须交付完整主合成入口及实际总时长，不能以数秒测试片或独立解释图代替整期。实际操作、保存重开、恢复测试改动与导出一致性要求见 [完整工程验收](references/hyperframes-workbench.md#完整工程验收)。

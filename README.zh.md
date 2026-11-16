@@ -32,7 +32,7 @@
 |---|---|
 | 内容整理 | 支持本地 Skill 的 Agent；运行校验器需要 Python 3.9+ |
 | 链接下载 | 单独准备 cmm-content-downloader；已有逐字稿可跳过 |
-| 视频制作 | 按需准备 Node.js、FFmpeg、Playwright、浏览器及配音/数字人服务 |
+| 视频制作 | 按需准备 Node.js、FFmpeg、HyperFrames CLI、浏览器及配音/数字人服务；旧工作台兼容需要 Playwright |
 | 私有仓库访问 | 当前 GitHub 账号具有本仓库读取权限 |
 
 ### 快速安装
@@ -53,7 +53,7 @@
 
 ## 工作原理
 
-Agent 负责材料审读与独立写稿；Python 脚本负责数据和环境检查、配音/ComfyUI 适配；HTML 工作台负责分层预览和编辑；浏览器画布与 FFmpeg 负责授权后的导出。
+Agent 负责材料审读与独立写稿；Python 脚本负责数据和环境检查、配音/ComfyUI 适配；新工程默认使用 HyperFrames Studio 进行分层预览和编辑，原生后台服务负责持续运行；HyperFrames 与 FFmpeg 负责授权后的24fps导出。旧 Canvas 工作台仅保留历史工程兼容。
 
 配音 CLI、模型和人物素材不随仓库提供，须通过项目配置接入。数字人适配器使用原生 ComfyUI 工作流，不依赖另一个数字人口播 Skill。检查通过不能替代真实听审和审片。
 
@@ -61,7 +61,7 @@ Agent 负责材料审读与独立写稿；Python 脚本负责数据和环境检�
 
 - `SKILL.md`：Agent 入口。
 - `references/`：写作、声音、数字人、工作台及迁移规范。
-- `assets/`：配置示例、[剪辑计划示例](assets/edit-plan.example.json)、数据模板、工作台模板。
+- `assets/`：配置示例、[剪辑计划示例](assets/edit-plan.example.json)、数据模板、六类解释图和工作台模板。
 - `scripts/`：环境检查、校验和制作适配器。
 - `tests/`：校验器与工作台测试。
 - `agents/`：Agent 展示配置。

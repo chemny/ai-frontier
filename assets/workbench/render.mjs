@@ -13,6 +13,14 @@ const args=Object.fromEntries(process.argv.slice(2).reduce((a,v,i,all)=>i%2===0?
 const job=args.job;
 const snapshot=JSON.parse(await readFile(path.join(job,'project.json'),'utf8'));
 const frames=snapshot.clips.reduce((n,c)=>n+c.duration,0);
+const inventory=JSON.parse(await readFile(path.join(root,'renderer-files.json'),'utf8'));
+if(inventory.schema_version!==1||!Array.isArray(inventory.files)||!inventory.files.length||new Set(inventory.files).size!==inventory.files.length||inventory.files.some(n=>typeof n!=='string'||/[\\/]/.test(n)||['.','..','renderer-files.json'].includes(n)))throw Error('Invalid renderer inventory');
+async function rendererHashes(){
+ const hashes={};
+ for(const name of ['renderer-files.json',...inventory.files])hashes[name]=crypto.createHash('sha256').update(await readFile(path.join(root,name))).digest('hex');
+ return hashes;
+}
+const startedRendererHashes=await rendererHashes();
 const browser=await chromium.launch({executablePath:process.env.AI_FRONTIER_BROWSER||runtime.browserExecutable||undefined,headless:true,args:['--autoplay-policy=no-user-gesture-required']});
 let processVideo;
 try{
@@ -31,6 +39,7 @@ try{
  }
  processVideo.stdin.end();const [code]=await finished;if(code)throw Error('FFmpeg export failed '+code);if(errors.length)throw Error(errors.join('\n'));
  const report={frames,fps:snapshot.fps,size:[snapshot.width,snapshot.height],file:target,project_sha256:crypto.createHash('sha256').update(await readFile(path.join(job,'project.json'))).digest('hex'),video_sha256:crypto.createHash('sha256').update(await readFile(target)).digest('hex'),renderer:'same_browser_canvas_as_workbench',status:'preview_pending_perceptual_acceptance',browserErrors:errors};
- report.renderer_hashes={};for(const name of ['app.js','audit.js','style.css','index.html','render.mjs'])report.renderer_hashes[name]=crypto.createHash('sha256').update(await readFile(path.join(root,name))).digest('hex');
+ report.renderer_hashes=await rendererHashes();
+ if(JSON.stringify(startedRendererHashes)!==JSON.stringify(report.renderer_hashes))throw Error('Renderer changed during export; result not accepted');
  await writeFile(path.join(job,'export.json'),JSON.stringify(report,null,2));console.log('Export complete',target);
 }finally{if(processVideo&&!processVideo.stdin.destroyed)processVideo.stdin.end();await browser.close()}

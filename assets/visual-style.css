@@ -1,0 +1,18 @@
+/* Requires a project-local licensed Source Han Sans CN @font-face. */
+.frontier-caption {
+  font-family: "Source Han Sans CN", sans-serif;
+  font-size: 36px;
+  font-weight: 650;
+  font-synthesis: none;
+  color: #ffffff;
+  -webkit-text-stroke: 1.4px #0009;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 5px #000b;
+}
+.frontier-caption.on-graphic {
+  color: #244039;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  paint-order: normal;
+}
+/* Shot visibility is controlled by exact timeline boundaries, without fades. */

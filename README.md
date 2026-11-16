@@ -32,7 +32,7 @@ Prepare only the tools needed for the selected stage.
 |---|---|
 | Content preparation | An Agent supporting local Skills; Python 3.9+ for validators |
 | Link acquisition | Separately supplied cmm-content-downloader; skip when a transcript is available |
-| Video production | Node.js, FFmpeg, Playwright, browser, TTS and avatar services as needed |
+| Video production | Node.js, FFmpeg, HyperFrames CLI, browser, TTS and avatar services as needed; Playwright for legacy workbench compatibility |
 | Private repository access | A GitHub account with read access to this repository |
 
 ### Quick Installation
@@ -53,7 +53,7 @@ Start a fresh session, ask the Agent to read SKILL.md and check the content-stag
 
 ## How It Works
 
-The Agent reviews sources and writes original commentary. Python scripts validate data and environments and adapt TTS/ComfyUI tasks. The HTML workbench provides layered preview and editing. Browser canvas and FFmpeg handle authorized export.
+The Agent reviews sources and writes original commentary. Python scripts validate data and environments and adapt TTS/ComfyUI tasks. New projects use HyperFrames Studio for layered preview and editing, running as a native background service. HyperFrames and FFmpeg handle authorized 24 fps export. The old Canvas workbench remains available only for existing-project compatibility.
 
 The TTS CLI, models, and presenter assets are not bundled and must be supplied through project configuration. The avatar adapter uses native ComfyUI workflows without another avatar Skill. Automated checks do not replace listening and visual review.
 
@@ -61,7 +61,7 @@ The TTS CLI, models, and presenter assets are not bundled and must be supplied t
 
 - `SKILL.md`: Agent entry point.
 - `references/`: Writing, audio, avatar, workbench, and migration rules.
-- `assets/`: Configuration examples, [edit-plan template](assets/edit-plan.example.json), data templates, and workbench.
+- `assets/`: Configuration examples, [edit-plan template](assets/edit-plan.example.json), data templates, six explanatory-graphic templates, and workbench.
 - `scripts/`: Environment checks, validators, and production adapters.
 - `tests/`: Validator and workbench tests.
 - `agents/`: Agent display configuration.

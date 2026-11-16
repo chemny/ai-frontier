@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "fps": 24,
+  "width": 1344,
+  "height": 768,
+  "evidence_ids": [
+    "E-example"
+  ],
+  "scenes": [
+    {
+      "id": "G01",
+      "paragraph_ids": [
+        "P-example"
+      ],
+      "evidence_ids": [
+        "E-example"
+      ],
+      "purpose": "看懂三个并列职责",
+      "visual_role": "展示关系",
+      "spoken_role": "解释细节",
+      "relation": "parallel",
+      "title": "任务完成后还要判断什么",
+      "duration_frames": 288,
+      "transition": "cut",
+      "source_label": "示例占位，制作前替换",
+      "nodes": [
+        {
+          "id": "n1",
+          "title": "检查结果",
+          "detail": "确认是否满足要求",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 288,
+          "emphasis": [
+            24,
+            96
+          ]
+        },
+        {
+          "id": "n2",
+          "title": "安排投入",
+          "detail": "决定资源用在哪里",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 288,
+          "emphasis": [
+            120,
+            192
+          ]
+        }
+      ],
+      "edges": []
+    }
+  ]
+}

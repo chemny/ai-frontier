@@ -1,0 +1,297 @@
+{
+  "revision": 1,
+  "fps": 24,
+  "width": 1344,
+  "height": 768,
+  "audio": false,
+  "scenes": [
+    {
+      "id": "parallel",
+      "relation": "parallel",
+      "title": "替换为本页需要解释的问题",
+      "hub_label": "共同主题",
+      "hub": "替换为核心概念",
+      "source_label": "填写真实来源",
+      "paragraph_ids": [
+        "P-example"
+      ],
+      "evidence_ids": [
+        "E-example"
+      ],
+      "transition": "cut",
+      "duration_frames": 240,
+      "accent": "#963f43",
+      "motion": "none",
+      "groupWidth": 1060,
+      "groupY": 0,
+      "nodes": [
+        {
+          "id": "parallel0",
+          "title": "替换节点1",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        },
+        {
+          "id": "parallel1",
+          "title": "替换节点2",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        },
+        {
+          "id": "parallel2",
+          "title": "替换节点3",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "relation": "comparison",
+      "title": "替换为本页需要解释的问题",
+      "hub_label": "共同主题",
+      "hub": "替换为核心概念",
+      "source_label": "填写真实来源",
+      "paragraph_ids": [
+        "P-example"
+      ],
+      "evidence_ids": [
+        "E-example"
+      ],
+      "transition": "cut",
+      "duration_frames": 240,
+      "accent": "#963f43",
+      "motion": "none",
+      "groupWidth": 1060,
+      "groupY": 0,
+      "nodes": [
+        {
+          "id": "comparison0",
+          "title": "替换节点1",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        },
+        {
+          "id": "comparison1",
+          "title": "替换节点2",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "relation": "process",
+      "title": "替换为本页需要解释的问题",
+      "hub_label": "共同主题",
+      "hub": "替换为核心概念",
+      "source_label": "填写真实来源",
+      "paragraph_ids": [
+        "P-example"
+      ],
+      "evidence_ids": [
+        "E-example"
+      ],
+      "transition": "cut",
+      "duration_frames": 240,
+      "accent": "#963f43",
+      "motion": "none",
+      "groupWidth": 1060,
+      "groupY": 0,
+      "nodes": [
+        {
+          "id": "process0",
+          "title": "替换节点1",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        },
+        {
+          "id": "process1",
+          "title": "替换节点2",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        },
+        {
+          "id": "process2",
+          "title": "替换节点3",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        }
+      ]
+    },
+    {
+      "id": "allocation",
+      "relation": "allocation",
+      "title": "替换为本页需要解释的问题",
+      "hub_label": "共同主题",
+      "hub": "替换为核心概念",
+      "source_label": "填写真实来源",
+      "paragraph_ids": [
+        "P-example"
+      ],
+      "evidence_ids": [
+        "E-example"
+      ],
+      "transition": "cut",
+      "duration_frames": 240,
+      "accent": "#963f43",
+      "motion": "none",
+      "groupWidth": 1060,
+      "groupY": 0,
+      "nodes": [
+        {
+          "id": "allocation0",
+          "title": "替换节点1",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        },
+        {
+          "id": "allocation1",
+          "title": "替换节点2",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "relation": "case",
+      "title": "替换为本页需要解释的问题",
+      "hub_label": "共同主题",
+      "hub": "替换为核心概念",
+      "source_label": "填写真实来源",
+      "paragraph_ids": [
+        "P-example"
+      ],
+      "evidence_ids": [
+        "E-example"
+      ],
+      "transition": "cut",
+      "duration_frames": 240,
+      "accent": "#963f43",
+      "motion": "none",
+      "groupWidth": 1060,
+      "groupY": 0,
+      "nodes": [
+        {
+          "id": "case0",
+          "title": "替换节点1",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        },
+        {
+          "id": "case1",
+          "title": "替换节点2",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        },
+        {
+          "id": "case2",
+          "title": "替换节点3",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "relation": "question",
+      "title": "替换为本页需要解释的问题",
+      "hub_label": "共同主题",
+      "hub": "替换为核心概念",
+      "source_label": "填写真实来源",
+      "paragraph_ids": [
+        "P-example"
+      ],
+      "evidence_ids": [
+        "E-example"
+      ],
+      "transition": "cut",
+      "duration_frames": 240,
+      "accent": "#963f43",
+      "motion": "none",
+      "groupWidth": 1060,
+      "groupY": 0,
+      "nodes": [
+        {
+          "id": "question0",
+          "title": "替换节点1",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        },
+        {
+          "id": "question1",
+          "title": "替换节点2",
+          "detail": "填写有依据的具体内容",
+          "evidence_ids": [
+            "E-example"
+          ],
+          "at": 0,
+          "until": 240
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "layers": {
+    "captions": true,
+    "graphics": true
+  },
+  "composition_id": "graphics_example"
+}

@@ -1,3 +1,7 @@
+# 旧 Canvas 工作台：历史兼容
+
+新项目默认使用 [HyperFrames原生流程](hyperframes-workbench.md)。本页命令仅适用于旧格式 project.json 工程；不要用其创建命令生成新项目。
+
 # HTML 工作台：契约与复用
 
 工作台将视频、单一讲解旁白、字幕、图卡文字和来源/演绎标注分层。支持定位、逐帧、独看/静音、镜头顺序/入点/时长、字幕拆分合并、图卡文字样式、撤销、保存重开和预览导出。保存使用版本检查和历史快照；预览与导出使用同一浏览器画布。旧工程保留，新项目使用新目录。
@@ -9,7 +13,7 @@
 已有 Python、Node、FFmpeg/FFprobe，以及可用浏览器和已有 Playwright。先发现当前环境的工具；缺依赖时报出缺口，不安装。`runtime.json` 存项目级 `playwrightModule`（已有包路径或可解析包名）和可选 `browserExecutable`，也可用 AI_FRONTIER_PLAYWRIGHT_MODULE / AI_FRONTIER_BROWSER 环境变量。
 
 ```bash
-python scripts/workbench.py create --plan /project/edit-plan.json --out /project/workbench --runtime /project/browser-runtime.json
+python scripts/workbench.py create --engine legacy --plan /project/edit-plan.json --out /project/workbench --runtime /project/browser-runtime.json
 python scripts/workbench.py check /project/workbench --strict
 python scripts/workbench.py serve /project/workbench --port 8766
 python scripts/workbench.py render /project/workbench --url http://127.0.0.1:8766
@@ -76,3 +80,13 @@ create 复制所需媒体与模板，探测真实时长，记录哈希；拒绝�
 本轮纯软件回归使用 `test_storage_jobs.py`、`test_export_baseline.py`、工作台浏览器隔离测试。不为了测试而启动人物生成或整片导出。旧 test_production.py 会生成临时测试图样视频，只在明确允许合成测试媒体的检查任务中运行。
 
 Windows 导出进程状态使用只读 SYNCHRONIZE 句柄和零超时等待查询，不用 `os.kill(pid, 0)`。无权限、无PID或查询失败时保持原任务状态并标为待核对，不能误判已停止后允许重复导出；只有确认进程退出才标 interrupted。查询不会取消任务。
+
+## 命令行观察与退出码（1.4.2）
+
+render命令仅提交一次，并持续等待rendering、checking、delivering，只有complete才进入已有结果核验；failed/interrupted是失败，未知状态或错任务ID不能算通过。超时/连接异常保留原任务，不取消或自动重发。恢复观察使用：
+
+python scripts/workbench.py watch --url http://127.0.0.1:端口 --job 任务ID --timeout 1800
+
+watch只GET已有任务，不启动导出、不解码或改写视频。0=完成，2=失败/中断/无效状态，3=观察超时或连接待核对。检查类命令的完整约定见episode-management.md。导出开始和结束会比较同一清单的渲染文件哈希；导出途中代码变动不会被登记为成功结果。历史报告缺少新清单版本时只标版本待核对，不覆盖旧成片。
+
+新制作的字体、颜色及切镜头默认值见 [字体与镜头切换规范](visual-style.md)。不要自动迁移已有工程。

@@ -6,6 +6,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import export_jobs
 from media_info import video_frames
+from renderer_contract import hashes as renderer_contract_hashes
 import json, mimetypes, re, threading, subprocess, uuid, time, os, argparse
 
 ROOT=Path(__file__).resolve().parent
@@ -45,7 +46,7 @@ def validate(p):
 def atomic(path,data):
     temp=path.with_name(path.name+'.tmp');temp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n');os.replace(temp,path)
 def renderer_hashes():
-    return {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in ['app.js','audit.js','style.css','index.html','render.mjs'] if (ROOT/name).exists()}
+    return renderer_contract_hashes(ROOT)
 def latest_export():
     candidates=[]
     for report in (ROOT/'exports').glob('*/export.json'):
@@ -58,7 +59,7 @@ def latest_export():
         except (OSError,ValueError):continue
     if not candidates:return {'available':False}
     _,folder,meta,project=max(candidates,key=lambda x:x[0])
-    return {'available':True,'project':project,'revision':project.get('revision'),'file':(folder/'opening-preview.mp4').relative_to(ROOT).as_posix(),'rendererMatches':meta.get('renderer_hashes')==renderer_hashes(),'rendererRecorded':bool(meta.get('renderer_hashes'))}
+    return {'available':True,'project':project,'revision':project.get('revision'),'file':(folder/'opening-preview.mp4').relative_to(ROOT).as_posix(),'rendererMatches':all(renderer_hashes().values()) and meta.get('renderer_hashes')==renderer_hashes(),'rendererRecorded':bool(meta.get('renderer_hashes'))}
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,fmt,*args): pass

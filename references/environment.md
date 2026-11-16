@@ -11,14 +11,15 @@
 | 本地转录 | FFmpeg/FFprobe、whisper-cli、多语言模型 | `asrModel`；平台字幕可用时不强制重新转录 |
 | 配音 | 已有 VoxCPM 兼容 CLI、专用 Python 环境、模型、批准的声音参考 | `python`、`generator`、`ttsModelFiles`、`referenceAudio`；续接另需 `referenceText` |
 | 数字人 | 可连接的原生 ComfyUI API、选定工作流中的全部节点与模型 | `comfyUrl`、`avatarGraph`、`referenceImage`；认证只存 `tokenEnvironment` 变量名 |
-| 工作台与导出 | Python、Node、FFmpeg/FFprobe、Playwright、可启动的 Chromium/Chrome | `playwrightModule`、可选 `browserExecutable` |
+| 工作台与导出（默认原生） | Python、Node、FFmpeg/FFprobe、已安装 HyperFrames CLI 及其可用浏览器、思源黑体、GSAP | `workbenchEngine=hyperframes`、`hyperframesCli`、`font`、`gsap`；原生浏览器检查见 hyperframes-workbench.md |
+| 旧Canvas兼容 | Python、Node、FFmpeg/FFprobe、Playwright、可启动的 Chromium/Chrome | `workbenchEngine=legacy`、`playwrightModule`、`browserExecutable` |
 | 音频技术检查 | FFmpeg、含 NumPy 的 Python | 用配置中的 Python 运行 check_audio.py |
 
 不用完整制作时不必安装全部依赖。TTS 模型兼容性、显存是否足够、平台登录、OCR、字体和音色听感不能仅靠文件存在判定。H3 的模型与节点在 ComfyUI 主机上检查，客户端不要求有 GPU；不同硬件的可运行尺寸、速度与质量必须短测，不承诺固定显存下必定成功。
 
 ## 配置文件
 
-将 assets/runtime.example.json 复制到**项目目录**，改为新机器真实配置；不要修改通用示例为个人路径。它的平铺字段可直接供 run_local.py 使用。工作台导出时，将 playwrightModule/browserExecutable 同步到工作台 runtime.json，或使用 AI_FRONTIER_PLAYWRIGHT_MODULE / AI_FRONTIER_BROWSER。声音和人物素材留在项目私有目录；不把凭证、录音或模型打包进 Skill。
+将 assets/runtime.example.json 复制到**项目目录**，改为新机器真实配置；不要修改通用示例为个人路径。它的平铺字段可直接供 run_local.py 使用。原生工作台使用配置中的 hyperframesCli（执行命令传 --cli），不借旧Playwright导出器。仅旧Canvas导出将 playwrightModule/browserExecutable 同步到工作台 runtime.json，或使用 AI_FRONTIER_PLAYWRIGHT_MODULE / AI_FRONTIER_BROWSER。声音和人物素材留在项目私有目录；不把凭证、录音或模型打包进 Skill。
 
 路径推荐绝对路径。Python/TTS 与 NumPy 可在现有虚拟环境；不要使用另一台电脑旧虚拟环境的二进制。远程服务地址不可默认照搬；确认网络、授权和服务实际模型。示例 `/configure/…` 都是占位符，不是预装资产。
 
@@ -31,13 +32,13 @@ python3 scripts/doctor.py --config /project/runtime-private.json --stage avatar 
 python3 scripts/doctor.py --config /project/runtime-private.json --stage all --online
 ```
 
-默认不访问服务；`--online` 仅 GET 服务状态及节点/模型清单，不上传、不生成。工作台检查会启动并关闭一个独立无头浏览器，不操作用户页面。检查不安装依赖、不修改配置、不输出令牌。JSON 输出缺失项和补齐方向：退出码 0=所选自动检查就绪，2=缺失/阻塞，3=仍需服务核对或人工验证。不是所有项为绿色才允许写稿，应按本次阶段判断。
+默认不访问服务；`--online` 仅 GET 服务状态及节点/模型清单，不上传、不生成。原生doctor检查CLI可执行性并提示另跑原生浏览器检查；旧Canvas doctor会启动并关闭独立无头浏览器，不操作用户页面。检查不安装依赖、不修改配置、不输出令牌。JSON 输出缺失项和补齐方向：退出码 0=所选自动检查就绪，2=缺失/阻塞，3=仍需服务核对或人工验证。不是所有项为绿色才允许写稿，应按本次阶段判断。
 
 ## 换机顺序与验收
 
 1. 复制本 Skill，以及所需阶段的下载 Skill；单独迁移项目媒体、稿件、声音参考、工作流和编辑数据。保留文件哈希；不复制凭证、缓存及旧虚拟环境。
 2. 配置新路径和服务。先跑各阶段 doctor，将缺口列清；安装、模型下载和服务变更另获授权。
-3. 检查中文字体可用、解释图和字幕无缺字。已有项目的 project.json 为实时编辑源；修复旧绝对素材路径后检查所有媒体可读。不要用旧导出快照覆盖实时编辑。
+3. 检查中文字体可用、解释图和字幕无缺字。原生工程的HTML/CSS/GSAP是实时编辑源，旧Canvas才使用project.json；修复旧绝对素材路径后检查所有媒体可读。不要用旧导出快照覆盖实时编辑。
 4. 运行单元测试、项目校验与工作台测试。内容、声音、人物分别验收；环境通过不能替代实际生成与听看。
 5. 经授权生成短配音和单镜头短测，核对音色、人物及规格，再进行长流程。记录新机配置、软件版本、模型标识和实测结果到项目。
 

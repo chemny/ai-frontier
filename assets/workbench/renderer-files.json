@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "files": [
+    "app.js",
+    "audit.js",
+    "style.css",
+    "index.html",
+    "render.mjs"
+  ],
+  "export_files": [
+    "server.py",
+    "export_jobs.py",
+    "media_info.py",
+    "delivery.py"
+  ],
+  "optional_files": [
+    "runtime.json",
+    "delivery-config.json"
+  ]
+}
