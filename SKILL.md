@@ -2,7 +2,7 @@
 name: ai-frontier
 description: 将 AI 发布会、CEO 访谈或产品演示转为中立易懂的中文解读，交付口播稿、观点证据表、镜头脚本和字幕；在已有本地配音与数字人服务下制作视频，提供可分层编辑保存的 HTML 工作台及验收检查。下载与转录复用 cmm-content-downloader。
 metadata:
-  version: 1.4.0
+  version: 1.4.1
 ---
 
 # AI 最前沿

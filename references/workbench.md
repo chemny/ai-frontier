@@ -74,3 +74,5 @@ create 复制所需媒体与模板，探测真实时长，记录哈希；拒绝�
 新工程创建会检查 storage.json 的项目根目录。磁盘不可用时报错；用户明确指定其他位置时可加 --allow-location，不自动回退 Downloads。
 
 本轮纯软件回归使用 `test_storage_jobs.py`、`test_export_baseline.py`、工作台浏览器隔离测试。不为了测试而启动人物生成或整片导出。旧 test_production.py 会生成临时测试图样视频，只在明确允许合成测试媒体的检查任务中运行。
+
+Windows 导出进程状态使用只读 SYNCHRONIZE 句柄和零超时等待查询，不用 `os.kill(pid, 0)`。无权限、无PID或查询失败时保持原任务状态并标为待核对，不能误判已停止后允许重复导出；只有确认进程退出才标 interrupted。查询不会取消任务。

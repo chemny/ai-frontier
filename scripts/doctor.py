@@ -1,6 +1,27 @@
 """Read-only, stage-specific environment checks. Never installs or submits jobs."""
-import argparse, json, os, shutil, subprocess, sys, urllib.request
+import argparse, json, os, re, shutil, subprocess, sys, urllib.request
 from pathlib import Path
+
+def probe_media_command(name, timeout=5):
+    """Probe the selected binary, not just its filename; never process media."""
+    executable=shutil.which(name)
+    row={'name':name,'status':'missing','action':'Install or expose '+name+' on PATH after authorization','reason':'not_found'}
+    if not executable:return row
+    row['path']=executable
+    row['action']='Check or repair the configured '+name+' executable after authorization'
+    try:
+        result=subprocess.run([executable,'-version'],capture_output=True,text=True,errors='replace',timeout=timeout)
+    except subprocess.TimeoutExpired:
+        row['reason']='timeout';return row
+    except OSError:
+        row['reason']='not_executable';return row
+    if result.returncode:
+        row.update(reason='nonzero_exit',exit_code=result.returncode);return row
+    match=re.search(r'^'+re.escape(name)+r' version\s+(\S+)',result.stdout+'\n'+result.stderr,re.MULTILINE)
+    if not match:
+        row['reason']='unrecognized_version_output';return row
+    row.update(status='ok',action='',reason='version_probe_passed',version=match.group(1))
+    return row
 
 def check(config, stage, online=False):
     rows=[]
@@ -10,7 +31,8 @@ def check(config, stage, online=False):
         value=config.get(key,'')
         add(key, bool(value) and Path(value).is_file(), 'Configure '+key+' with an existing local file')
     def command(name):
-        add(name, shutil.which(name) is not None, 'Install or expose '+name+' on PATH after authorization')
+        if name in ('ffmpeg','ffprobe'):rows.append(probe_media_command(name))
+        else:add(name, shutil.which(name) is not None, 'Install or expose '+name+' on PATH after authorization')
     def run(cmd):
         try:return subprocess.run(cmd,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=20).returncode==0
         except (OSError,subprocess.TimeoutExpired):return False

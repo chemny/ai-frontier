@@ -56,3 +56,7 @@ python3 scripts/doctor.py --config /project/runtime-private.json --stage all --o
 Python 可从 python.org 获取，Node.js 使用现有受支持 LTS，FFmpeg/FFprobe 使用适用于当前系统的发行包；Playwright 使用现有 Node 包及浏览器可执行文件。whisper-cli、多语言模型及 ComfyUI 仅在相应阶段需要。先运行 doctor 报缺项；安装前确认具体来源、版本和目录，安装后重跑同阶段检查及短样例。检查器不自动安装，也不执行下载器后端的登录。
 
 配音接口只适配支持 `--mode`、`--text`、`--ref-audio`、`--steps`、`--seed`、`--output`（续接另有 `--ref-text`）的现有 CLI。本仓库不提供 TTS 推理引擎；没有该接口时可先在其他工具生成并审核旁白 WAV，再导入工作台，不要求寻找作者私有脚本。没有下载 Skill 时同样可直接提供本地逐字稿与素材。
+
+## 可执行依赖探测
+
+FFmpeg/FFprobe 不仅检查 PATH，还用5秒超时运行所选二进制的 `-version`。缺失、无法执行、非零退出、超时或返回其他程序输出均阻塞，并附 reason；成功记录版本。此探测不处理媒体，不证明具体编码器/模型兼容性，也不自动安装或修复工具。

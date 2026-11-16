@@ -1,20 +1,51 @@
 """Durable export observation; never resubmit interrupted jobs automatically."""
 from pathlib import Path
-import json,os,time,re,subprocess,argparse,hashlib,datetime
+import json,os,sys,time,re,subprocess,argparse,hashlib,datetime
 ACTIVE={'rendering','checking','delivering'}
 def save(folder,data):
     tmp=folder/'job.json.tmp';tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2));os.replace(tmp,folder/'job.json')
+def _windows_alive(pid):
+    # SYNCHRONIZE only: never request termination rights or send a signal.
+    import ctypes
+    from ctypes import wintypes
+    kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+    kernel.OpenProcess.argtypes=[wintypes.DWORD,wintypes.BOOL,wintypes.DWORD]
+    kernel.OpenProcess.restype=wintypes.HANDLE
+    kernel.WaitForSingleObject.argtypes=[wintypes.HANDLE,wintypes.DWORD]
+    kernel.WaitForSingleObject.restype=wintypes.DWORD
+    kernel.CloseHandle.argtypes=[wintypes.HANDLE]
+    kernel.CloseHandle.restype=wintypes.BOOL
+    handle=kernel.OpenProcess(0x00100000,False,pid)
+    if not handle:
+        return False if ctypes.get_last_error()==87 else None
+    try:
+        state=kernel.WaitForSingleObject(handle,0)
+        return True if state==258 else False if state==0 else None
+    finally:
+        kernel.CloseHandle(handle)
+
 def alive(pid):
-    try:os.kill(pid,0);return True
-    except (OSError,TypeError):return False
+    """True=running, False=exited, None=unknown. Never probe process groups."""
+    if type(pid) is not int or not 0<pid<=0xFFFFFFFF:return None
+    try:
+        if sys.platform=='win32':return _windows_alive(pid)
+        os.kill(pid,0)
+        return True
+    except ProcessLookupError:return False
+    except (OSError,OverflowError):return None
 
 def read_job(root,id):
     if not re.fullmatch('[a-f0-9]+',id):return None
     folder=Path(root)/'exports'/id;file=folder/'job.json'
     if not file.exists():return None
     j=json.loads(file.read_text())
-    if j['status'] in ACTIVE and time.time()-j['created']>15 and not alive(j.get('pid')):
-        j.update(status='interrupted',error='任务已停止，保留已有结果，请检查后重新导出');save(folder,j)
+    if j['status'] in ACTIVE and time.time()-j['created']>15:
+        state=alive(j.get('pid'))
+        if state is False:
+            j.update(status='interrupted',error='任务已停止，保留已有结果，请检查后重新导出');save(folder,j)
+        elif state is None:
+            # Keep the active state so uncertain permissions do not enable a duplicate export.
+            j=dict(j,process_check='unknown',process_message='进程状态待核对')
     return j
 
 def list_jobs(root):
