@@ -33,13 +33,18 @@
 | 内容整理 | 支持本地 Skill 的 Agent；运行校验器需要 Python 3.9+ |
 | 链接下载 | 单独准备 cmm-content-downloader；已有逐字稿可跳过 |
 | 视频制作 | 按需准备 Node.js、FFmpeg、HyperFrames CLI、浏览器及配音/数字人服务；旧工作台兼容需要 Playwright |
-| 私有仓库访问 | 当前 GitHub 账号具有本仓库读取权限 |
 
 ### 快速安装
 
-对 Agent 说：“把 https://github.com/chemny/ai-frontier 这个私有仓库作为 ai-frontier Skill 安装到当前 Agent 的技能目录，先检查所需环境，缺失时告诉我，不自动安装其他工具。”
+对 Agent 说：“把 https://github.com/chemny/ai-frontier 这个仓库作为 ai-frontier Skill 安装到当前 Agent 的技能目录，先检查所需环境，缺失时告诉我，不自动安装其他工具。”
 
 安装后新开会话，要求 Agent 读取 SKILL.md，并检查 content 阶段环境。macOS 和 Windows 的路径、UTF-8 设置及服务配置见[迁移指南](references/environment.md)。
+
+## 本地项目工作台
+
+在仓库根目录运行 `python3 assets/project-studio/server.py`，打开 [项目列表](http://127.0.0.1:8812/studio)。端口占用时可传入 `--port 8813`。粘贴采访网址自动命名，或选择本地视频。下载需要 Node.js、安装在 `~/.agents/skills/cmm-content-downloader` 的 CMM 下载器和 yt-dlp。视频处理使用 FFmpeg 与 ffprobe。缺少可用字幕时需要 whisper-cli 和本地模型，可通过 `VIDEO_DOWNLOAD_TRANSCRIBE_MODEL` 指定模型文件。
+
+项目和原片默认保存在 `~/.local/share/ai-frontier/studio`，可用 `--data` 指定目录。草稿文字和当前位置保存在当前浏览器。人物照片和声音样本仅供本次预览。七步页面中，原片导入和转录已接入，后续制作由 Agent 与 HyperFrames 完成。
 
 ## 快速开始
 
@@ -68,7 +73,7 @@ Agent 负责材料审读与独立写稿；Python 脚本负责数据和环境检�
 
 ## 许可
 
-拟以私有仓库保存，不在本次发布中添加开源许可证。第三方工具、模型和素材不随本仓库分发，其许可另行处理。
+本仓库未附开源许可证。第三方工具、模型和素材不随本仓库分发，其许可另行处理。
 
 ## 关于我
 
